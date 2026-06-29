@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Panel
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="section-title">
+
+        <i class="fa-solid fa-user-shield"></i>
+
+        Admin Panel
+
+    </h2>
+
+    <!-- Action Buttons -->
+
+    <div style="display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-bottom:30px;">
+
+        <a
+            href="{{ url_for('admin.export_csv') }}"
+            class="btn btn-success">
+
+            <i class="fa-solid fa-file-csv"></i>
+
+            Export CSV
+
+        </a>
+
+        <a
+            href="{{ url_for('auth.logout') }}"
+            class="btn btn-danger">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+    <!-- Bills Table -->
+
+    <div class="glass-card table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Bill No.</th>
+
+                    <th>Customer</th>
+
+                    <th>Customer ID</th>
+
+                    <th>Units</th>
+
+                    <th>Total</th>
+
+                    <th>Date</th>
+
+                    <th>PDF</th>
+
+                    <th>Delete</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% if bills %}
+
+                    {% for bill in bills %}
+
+                    <tr>
+
+                        <td>{{ bill.bill_number }}</td>
+
+                        <td>{{ bill.customer_name }}</td>
+
+                        <td>{{ bill.customer_id }}</td>
+
+                        <td>{{ "%.2f"|format(bill.units) }}</td>
+
+                        <td>
+                            ₹ {{ "%.2f"|format(bill.total_amount) }}
+                        </td>
+
+                        <td>
+                            {{ bill.generated_date.strftime("%d-%m-%Y") }}
+                        </td>
+
+                        <!-- Download PDF -->
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('pdf.download_pdf', bill_id=bill.id) }}"
+                                class="btn btn-success">
+
+                                <i class="fa-solid fa-file-pdf"></i>
+
+                            </a>
+
+                        </td>
+
+                        <!-- Delete -->
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('admin.delete_bill', bill_id=bill.id) }}"
+                                class="btn btn-danger"
+                                onclick="return confirm('Delete this bill?');">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="8"
+                            style="text-align:center;padding:30px;">
+
+                            No Bills Found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

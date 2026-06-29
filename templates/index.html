@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home | Electricity Billing Management System
+{% endblock %}
+
+{% block content %}
+
+<!-- ==========================
+     Hero Section
+========================== -->
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-text">
+
+            <h1>
+                Electricity Bill Calculator
+            </h1>
+
+            <p>
+                Calculate electricity bills instantly with a modern,
+                fast and accurate billing system.
+                Generate PDF bills, store billing history,
+                view analytics and manage everything from one dashboard.
+            </p>
+
+            <a href="#calculator" class="btn">
+                Calculate Bill
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <i class="fa-solid fa-bolt"
+               style="font-size:220px;color:#FFD43B;"></i>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     Calculator
+========================== -->
+
+<section
+    id="calculator"
+    class="container form-container">
+
+    <div class="glass-card">
+
+        <h2 class="section-title">
+            Electricity Bill Calculator
+        </h2>
+
+        <form
+            action="{{ url_for('home.calculate') }}"
+            method="POST">
+
+            <div class="form-group">
+
+                <label>
+                    Customer Name
+                </label>
+
+                <input
+                    type="text"
+                    name="customer_name"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Customer ID
+                </label>
+
+                <input
+                    type="text"
+                    name="customer_id"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Previous Meter Reading
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="previous_reading"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Current Meter Reading
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="current_reading"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Cost per Unit (₹)
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="cost_per_unit"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn">
+
+                <i class="fa-solid fa-calculator"></i>
+
+                Calculate Bill
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     Features
+========================== -->
+
+<section class="features">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            System Features
+        </h2>
+
+        <div class="feature-grid">
+
+            <div class="glass-card feature-card">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <h3>
+                    Instant Calculation
+                </h3>
+
+                <p>
+                    Automatically calculates electricity bills with
+                    taxes and fixed charges.
+                </p>
+
+            </div>
+
+            <div class="glass-card feature-card">
+
+                <i class="fa-solid fa-file-pdf"></i>
+
+                <h3>
+                    PDF Bills
+                </h3>
+
+                <p>
+                    Download professional electricity bills
+                    as PDF files.
+                </p>
+
+            </div>
+
+            <div class="glass-card feature-card">
+
+                <i class="fa-solid fa-database"></i>
+
+                <h3>
+                    Bill History
+                </h3>
+
+                <p>
+                    Store every generated bill
+                    securely in SQLite.
+                </p>
+
+            </div>
+
+            <div class="glass-card feature-card">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <h3>
+                    Dashboard
+                </h3>
+
+                <p>
+                    View revenue, units consumed
+                    and billing statistics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

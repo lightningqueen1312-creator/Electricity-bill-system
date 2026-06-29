@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}
+500 - Internal Server Error
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="glass-card"
+         style="max-width:700px;margin:80px auto;text-align:center;">
+
+        <i class="fa-solid fa-circle-xmark"
+           style="font-size:90px;color:#DC2626;margin-bottom:20px;">
+        </i>
+
+        <h1 style="font-size:70px;margin-bottom:10px;">
+            500
+        </h1>
+
+        <h2 style="margin-bottom:20px;">
+            Internal Server Error
+        </h2>
+
+        <p style="margin-bottom:35px;line-height:1.8;">
+
+            Oops! Something went wrong while processing your request.
+            Please try again later.
+
+        </p>
+
+        <a href="{{ url_for('home.index') }}"
+           class="btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

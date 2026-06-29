@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Billing Dashboard
+        </h2>
+
+        <div class="dashboard-grid">
+
+            <!-- Total Bills -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-file-invoice"></i>
+
+                <h2>{{ total_bills }}</h2>
+
+                <p>Total Bills Generated</p>
+
+            </div>
+
+            <!-- Revenue -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                <h2>₹ {{ "%.2f"|format(total_revenue) }}</h2>
+
+                <p>Total Revenue</p>
+
+            </div>
+
+            <!-- Average Units -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <h2>{{ "%.2f"|format(avg_units) }}</h2>
+
+                <p>Average Units Consumed</p>
+
+            </div>
+
+            <!-- Highest Bill -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                <h2>₹ {{ "%.2f"|format(highest_bill) }}</h2>
+
+                <p>Highest Bill</p>
+
+            </div>
+
+            <!-- Lowest Bill -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-arrow-trend-down"></i>
+
+                <h2>₹ {{ "%.2f"|format(lowest_bill) }}</h2>
+
+                <p>Lowest Bill</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

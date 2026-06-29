@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}
+Bill History
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="section-title">
+        Electricity Bill History
+    </h2>
+
+    <!-- Search -->
+
+    <form
+        action="{{ url_for('history.history') }}"
+        method="GET"
+        class="search-box">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by Customer Name or Customer ID..."
+            value="{{ search }}"
+            class="form-control">
+
+        <button
+            type="submit"
+            class="btn">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Search
+
+        </button>
+
+    </form>
+
+    <!-- Table -->
+
+    <div class="glass-card table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Bill No.</th>
+
+                    <th>Customer</th>
+
+                    <th>Customer ID</th>
+
+                    <th>Units</th>
+
+                    <th>Total</th>
+
+                    <th>Date</th>
+
+                    <th>PDF</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% if bills %}
+
+                    {% for bill in bills %}
+
+                    <tr>
+
+                        <td>{{ bill.bill_number }}</td>
+
+                        <td>{{ bill.customer_name }}</td>
+
+                        <td>{{ bill.customer_id }}</td>
+
+                        <td>{{ "%.2f"|format(bill.units) }}</td>
+
+                        <td>
+                            ₹ {{ "%.2f"|format(bill.total_amount) }}
+                        </td>
+
+                        <td>
+                            {{ bill.generated_date.strftime("%d-%m-%Y") }}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('pdf.download_pdf', bill_id=bill.id) }}"
+                                class="btn btn-success">
+
+                                <i class="fa-solid fa-file-pdf"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7"
+                            style="text-align:center;padding:30px;">
+
+                            No bills found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
